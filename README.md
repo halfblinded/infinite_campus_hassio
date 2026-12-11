@@ -42,3 +42,11 @@ Enter the following information:
 - Password
 
 ![Screenshot 2022-09-16 171957](https://user-images.githubusercontent.com/13734613/190816004-a062b221-0653-4655-9b37-b67211350e6b.jpg)
+
+## This fork
+
+- Bundles the `ic_parent_api` library (from [RSchrack/ic_parent_api](https://github.com/RSchrack/ic_parent_api), its license is in `custom_components/infinitecampus/ic_parent_api/LICENSE`) so no pip package is needed.
+- Folder renamed to `custom_components/infinitecampus` to match the integration domain (required by HACS / Home Assistant).
+- Fixes: optional `middleName`, course `endYear` as int, schedule days no longer mixed between students.
+- Polls every 15 minutes instead of every minute.
+- New per student: **School Day** binary sensor (`reason`, `next_school_day`, `upcoming_school_days`, `first_day`, `last_day`) and **School Calendar** with one all-day event for each weekday without school, named from the district calendar (Holiday - Christmas, Spring Break, ...). Fetched once a day.

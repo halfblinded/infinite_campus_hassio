@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+from datetime import date
 from typing import Any
 
 from .ic_parent_api import InfiniteCampus
@@ -58,6 +59,37 @@ class InfiniteHub(DataUpdateCoordinator[dict[str, Any]]):
     async def poll_students(self) -> list[Student]:
         """Get Students Data."""
         return await self._client.students()
+
+    async def poll_school_days(self) -> dict[int, dict[str, Any]]:
+        """School days and named day events per student, fetched once a day.
+
+        Returns {personid: {"name", "days": sorted ISO dates, "events": [...]}}.
+        """
+        today = date.today()
+        cache = getattr(self, "_school_days_cache", None)
+        if cache and cache[0] == today:
+            return cache[1]
+        result: dict[int, dict[str, Any]] = {}
+        for student in await self.poll_students():
+            days = sorted(
+                {
+                    str(d.date)[:10]
+                    for d in (student.scheduledays or [])
+                    if d.date and d.isschoolday is not False
+                }
+            )
+            try:
+                events = await self._client.day_events(student.personid)
+            except Exception as err:  # names are optional; keep the days
+                _LOGGER.debug("Day events unavailable for %s: %s", student.personid, err)
+                events = []
+            result[student.personid] = {
+                "name": f"{student.firstname} {student.lastname}",
+                "days": days,
+                "events": events,
+            }
+        self._school_days_cache = (today, result)
+        return result
 
     async def poll_terms(self) -> list[Term]:
         """Get Terms."""

@@ -4,9 +4,8 @@
   "config_flow": true,
   "documentation": "https://github.com/johntdyer/infinite_campus_hassio",
   "issue_tracker": "https://github.com/johntdyer/infinite_campus_hassio/issues",
-    "requirements": ["ic_parent_api==0.0.16"],
-
+  "requirements": [],
   "codeowners": ["@johntdyer"],
   "iot_class": "local_polling",
-  "version": "0.9.0"
+  "version": "0.10.0"
 }

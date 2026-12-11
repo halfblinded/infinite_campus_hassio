@@ -6,9 +6,10 @@ NAME = "Infinite Campus"
 DOMAIN = "infinitecampus"
 VERSION = "0.0.7"
 
-HA_SENSOR = ["sensor"]
+HA_SENSOR = ["sensor", "binary_sensor", "calendar"]
 
-SCAN_INT = timedelta(minutes=1)
+# Every update fetches all messages, so poll gently.
+SCAN_INT = timedelta(minutes=15)
 
 CONF_BASEURI = "baseuri"
 CONF_DISTRICT = "district"
